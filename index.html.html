@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анна Алексеевна Чабанова — школа английского языка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14161a;
+    --bg-soft: #1b1e24;
+    --card: #20242b;
+    --line: #2e343d;
+    --gold: #c9a45c;
+    --gold-soft: #a8894e;
+    --text: #e8e6e1;
+    --muted: #9aa0ab;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+  h1, h2, h3, .serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- header ---------- */
+  header {
+    border-bottom: 1px solid var(--line);
+    background: rgba(20,22,26,0.92);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--gold); font-style: italic; }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; transition: color .2s; }
+  nav a:hover { color: var(--gold); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 110px 0 90px; border-bottom: 1px solid var(--line); position: relative; }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 10%, rgba(201,164,92,0.08), transparent 55%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    color: var(--gold); font-size: 13px; letter-spacing: 0.28em;
+    text-transform: uppercase; margin-bottom: 22px; font-weight: 500;
+  }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.12; margin-bottom: 26px; }
+  .hero h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
+  .hero p.lead { max-width: 640px; color: var(--muted); font-size: 18px; margin-bottom: 38px; }
+  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 32px; text-decoration: none;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+    transition: all .25s;
+  }
+  .btn-gold { background: var(--gold); color: #17181c; border: 1px solid var(--gold); }
+  .btn-gold:hover { background: #d9b56e; }
+  .btn-ghost { color: var(--text); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- sections ---------- */
+  section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+  .sec-eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 14px; font-weight: 500; }
+  .sec-title { font-size: clamp(26px, 4vw, 38px); margin-bottom: 18px; }
+  .sec-sub { color: var(--muted); max-width: 660px; margin-bottom: 44px; }
+
+  /* credentials */
+  .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .cred {
+    background: var(--card); border: 1px solid var(--line);
+    padding: 34px 28px; position: relative;
+  }
+  .cred::before {
+    content: ""; position: absolute; top: 0; left: 28px; width: 44px; height: 2px;
+    background: var(--gold);
+  }
+  .cred h3 { font-size: 19px; margin-bottom: 12px; }
+  .cred p { color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) { .cred-grid { grid-template-columns: 1fr; } }
+
+  /* school */
+  .school-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .school-card { background: var(--bg-soft); border: 1px solid var(--line); padding: 30px; }
+  .school-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--text); }
+  .school-card p { color: var(--muted); font-size: 15px; }
+  .school-card .num {
+    font-family: 'Playfair Display', serif; color: var(--gold);
+    font-size: 15px; letter-spacing: 0.15em; margin-bottom: 14px; display: block;
+  }
+  @media (max-width: 720px) { .school-grid { grid-template-columns: 1fr; } }
+
+  /* exams */
+  .exam-block { border-left: 2px solid var(--gold); padding: 8px 0 8px 28px; margin-bottom: 40px; }
+  .exam-block:last-child { margin-bottom: 0; }
+  .exam-block h3 { font-size: 22px; margin-bottom: 10px; }
+  .exam-block p { color: var(--muted); max-width: 700px; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; text-align: center; }
+  .stat .value { font-family: 'Playfair Display', serif; font-size: 52px; color: var(--gold); line-height: 1.1; }
+  .stat .label { color: var(--muted); font-size: 14px; margin-top: 8px; letter-spacing: 0.04em; }
+  @media (max-width: 720px) { .stats { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* form */
+  .form-wrap { max-width: 620px; margin: 0 auto; }
+  .field { margin-bottom: 20px; }
+  label { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+  input, select, textarea {
+    width: 100%; background: var(--bg-soft); border: 1px solid var(--line);
+    color: var(--text); padding: 14px 16px; font-family: inherit; font-size: 15px;
+    transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 110px; }
+  .form-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .form-success {
+    display: none; background: var(--card); border: 1px solid var(--gold);
+    padding: 28px; text-align: center; margin-top: 10px;
+  }
+  .form-success h3 { color: var(--gold); margin-bottom: 8px; }
+  .form-success p { color: var(--muted); font-size: 15px; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer .serif { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">Анна Чабанова <span>· English</span></a>
+    <nav>
+      <ul>
+        <li><a href="#about">Опыт</a></li>
+        <li><a href="#school">Школа</a></li>
+        <li><a href="#exams">ОГЭ и ЕГЭ</a></li>
+        <li><a href="#contact">Записаться</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Школа английского языка</p>
+      <h1>Анна Алексеевна <em>Чабанова</em></h1>
+      <p class="lead">Учитель английского языка, кандидат наук. Набор учеников открыт: от уверенной разговорной речи до серьёзной подготовки к ОГЭ и ЕГЭ.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#contact">Записаться на занятия</a>
+        <a class="btn btn-ghost" href="#about">Обо мне</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="about">
+    <div class="container">
+      <p class="sec-eyebrow">Квалификация и опыт</p>
+      <h2 class="sec-title">Опыт, проверенный практикой</h2>
+      <p class="sec-sub">За каждым занятием — годы преподавания, живая языковая практика и научная подготовка.</p>
+      <div class="cred-grid">
+        <div class="cred">
+          <h3>Кандидат наук</h3>
+          <p>Научная степень в области филологии. Понимаю язык не только на уровне практики, но и на уровне системы — и объясняю его так, чтобы логика английского стала понятной каждому.</p>
+        </div>
+        <div class="cred">
+          <h3>Два года практики в США</h3>
+          <p>Два года языковой практики в Соединённых Штатах Америки: живая речь, реальное произношение и культурный контекст, который не встретишь в учебниках.</p>
+        </div>
+        <div class="cred">
+          <h3>Результаты 80+ баллов</h3>
+          <p>Мои ученики сдают ОГЭ и ЕГЭ на 80+ баллов. Системная подготовка, разбор формата экзамена и работа именно над тем, что приносит баллы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL -->
+  <section id="school">
+    <div class="container">
+      <p class="sec-eyebrow">Школа английского языка</p>
+      <h2 class="sec-title">Ведём набор учеников</h2>
+      <p class="sec-sub">Моя школа принимает новых учеников — школьников, готовящихся к экзаменам, и всех, кто хочет уверенно владеть английским.</p>
+      <div class="school-grid">
+        <div class="school-card">
+          <span class="num">01</span>
+          <h3>Индивидуальный маршрут</h3>
+          <p>На первом занятии определяю уровень и цель ученика. Дальше — понятный план: что делаем, зачем и к какому результату приходим.</p>
+        </div>
+        <div class="school-card">
+          <span class="num">02</span>
+          <h3>Небольшие группы</h3>
+          <p>Занимаемся в мини-группах, где каждый ученик получает внимание и говорит на каждом занятии, а не сидит молча в аудитории.</p>
+        </div>
+        <div class="school-card">
+          <span class="num">03</span>
+          <h3>Живая языковая среда</h3>
+          <p>Опыт практики в США помогает приблизить занятия к реальному языку: аутентичные материалы, разговорные ситуации, правильное произношение.</p>
+        </div>
+        <div class="school-card">
+          <span class="num">04</span>
+          <h3>Система вместо хаоса</h3>
+          <p>Прозрачная система занятий: регулярность, отработка, промежуточные проверки. Ученик и родители всегда видят, как движется прогресс.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMS -->
+  <section id="exams">
+    <div class="container">
+      <p class="sec-eyebrow">Подготовка к экзаменам</p>
+      <h2 class="sec-title">ОГЭ и ЕГЭ — на высокие баллы</h2>
+      <p class="sec-sub">Подготовка строится вокруг формата экзамена и слабых мест конкретного ученика.</p>
+
+      <div class="exam-block">
+        <h3>ЕГЭ по английскому языку</h3>
+        <p>Полный разбор всех разделов: аудирование, чтение, грамматика и лексика, письменная часть и устная речь. Отрабатываем критерии оценивания, тайм-менеджмент на экзамене и типичные ошибки, которые стоят баллов. Результат моих учеников — 80+ баллов.</p>
+      </div>
+
+      <div class="exam-block">
+        <h3>ОГЭ по английскому языку</h3>
+        <p>Готовлю девятиклассников уверенно перейти порог и сдать экзамен на высокий балл: структура заданий, письменная часть, устная часть и психологическая готовность к формату экзамена.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="value">80+</div>
+          <div class="label">Баллов ЕГЭ у моих учеников</div>
+        </div>
+        <div class="stat">
+          <div class="value">2 года</div>
+          <div class="label">Языковой практики в США</div>
+        </div>
+        <div class="stat">
+          <div class="value">К.н.</div>
+          <div class="label">Кандидат наук</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container form-wrap">
+      <p class="sec-eyebrow">Запись</p>
+      <h2 class="sec-title">Записаться на занятия</h2>
+      <p class="sec-sub">Оставьте заявку — расскажу о свободных местах и помогу подобрать формат занятий.</p>
+
+      <form id="contact-form">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон или Telegram</label>
+          <input type="text" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="field">
+          <label for="goal">Цель занятий</label>
+          <select id="goal" name="goal">
+            <option>Подготовка к ЕГЭ</option>
+            <option>Подготовка к ОГЭ</option>
+            <option>Разговорный английский</option>
+            <option>Английский для школьника</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="msg">Сообщение</label>
+          <textarea id="msg" name="msg" placeholder="Коротко о себе или о том, что важно учесть"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="border:none;cursor:pointer;">Отправить заявку</button>
+        <p class="form-note">Форма-заготовка: после размещения сайта она подключается к реальной приёмке заявок.</p>
+      </form>
+
+      <div class="form-success" id="form-success">
+        <h3>Заявка принята</h3>
+        <p>Спасибо! Анна Алексеевна свяжется с вами в ближайшее время.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="serif">Анна Алексеевна Чабанова · школа английского языка</span>
+    <span>Подготовка к ОГЭ и ЕГЭ · набор учеников открыт</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
